@@ -4,66 +4,127 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dance follow-along</title>
-<meta name="claude:search" content="A follow-along dance practice page with mirrored practice videos for two songs, switched with tabs. Each part plays in its own vertical player with left and right labels and buttons to slow the playback down. Bright blue header over a white page, like a simple video lesson page.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A follow-along dance practice page with mirrored practice videos for two songs, switched with a segmented control. Each part plays in a rounded card with left and right labels and speed buttons from half speed to one and a half times. Clean white page with bold blue accents, like a modern lesson or course page.">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#111547;--mut:#5a5f80;--band:#0055FF;--soft:#F1F2F6;--line:#DDDDDD;--hi:#FFDD66}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-header{background:var(--band);color:#fff;padding:40px 20px 36px}
-header div,main{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 12px;font-weight:700}
-header p{margin:0;max-width:62ch;font-size:17px}
-main{padding:28px 16px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
-@media(min-width:540px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1100px){main{grid-template-columns:repeat(4,minmax(0,1fr))}}
-section{background:var(--soft);border-radius:18px;padding:14px}
-h2{font-size:20px;margin:2px 4px 10px;display:flex;justify-content:space-between;align-items:baseline}
-h2 span{font-size:14px;font-weight:400;color:var(--mut)}
-video{width:100%;aspect-ratio:9/16;background:#000;border-radius:12px;display:block}
-.sp{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.sp button{flex:1;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;font:600 15px Manrope,sans-serif;color:var(--ink);cursor:pointer}
-.sp button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.sp button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-nav button{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;font:600 16px Manrope,sans-serif;cursor:pointer}
-nav button[aria-selected=true]{background:#fff;color:var(--band);border-color:#fff}
-nav button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
-.empty{grid-column:1/-1;background:var(--soft);border-radius:18px;padding:28px;text-align:center;color:var(--mut)}
-footer{text-align:center;color:var(--mut);font-size:14px;padding:0 16px 32px}
+@font-face{font-family:"Centra No2";src:url(assets/fonts/CentraNo2-Book.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Centra No2";src:url(assets/fonts/CentraNo2-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Centra No2";src:url(assets/fonts/CentraNo2-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--blue:#0055FF;--ink:#333;--ink-2:rgba(51,51,51,.64);--ink-3:#999;--line:#DDD;--line-soft:rgba(51,51,51,.10);--paleblue:#DDEEFF;--chip:#F0F2F5;--r:32px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:#fff}
+body{font-family:"Centra No2",-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+header{padding:88px 0 48px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:end}
+.eyebrow{font-weight:500;font-size:14px;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:20px}
+h1{font-weight:700;font-size:clamp(44px,6vw,80px);line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.lede{margin-top:20px;font-size:clamp(17px,1.5vw,20px);line-height:1.3;color:var(--ink-2);max-width:34ch}
+.how{background:var(--paleblue);border:1px solid var(--line-soft);border-radius:var(--r);padding:28px 32px;display:flex;flex-direction:column;gap:16px}
+.how h2{font-weight:500;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.how ol{list-style:none;display:flex;flex-direction:column;gap:14px;counter-reset:s}
+.how li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;font-size:16px;line-height:1.35;color:var(--ink);counter-increment:s}
+.how li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:500;font-size:14px;display:grid;place-items:center}
+.how b{font-weight:500}
+.pill{display:inline-block;padding:1px 9px;border-radius:100px;background:var(--blue);color:#fff;font-weight:700;font-size:13px;letter-spacing:.02em}
+
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
+nav{display:flex;gap:2px;width:400px;max-width:100%;height:52px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:14px}
+nav button{flex:1 0 0;height:40px;padding:0 10px;border-radius:10px;font-size:16px;color:var(--ink-3);white-space:nowrap;transition:background .2s,color .2s}
+nav button[aria-selected=true]{background:var(--blue);color:#fff}
+nav button:focus-visible,.sp button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.meta h3{font-weight:500;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:6px;font-size:13px;background:var(--chip);color:var(--ink-3);white-space:nowrap}
+.tag.info{background:var(--paleblue);color:var(--blue)}
+
+main{padding:40px 24px 96px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr));gap:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 16px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s}
+.card.playing{border-color:var(--blue);box-shadow:0 0 0 3px var(--paleblue)}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 0}
+.card-h b{font-weight:500;font-size:20px;line-height:1.2;color:#000;letter-spacing:-.01em}
+video{width:100%;aspect-ratio:9/16;background:#111547;border-radius:22px;display:block}
+.sp{display:flex;gap:2px;padding:4px;border:1px solid var(--line);border-radius:12px}
+.sp button{flex:1 0 0;height:38px;border-radius:8px;font-size:15px;color:var(--ink-3);transition:background .2s,color .2s}
+.sp button[aria-pressed=true]{background:var(--blue);color:#fff}
+.empty{grid-column:1/-1;background:var(--chip);border-radius:var(--r);padding:32px;text-align:center;color:var(--ink-2)}
+
+footer{background:var(--blue);color:#fff;padding:56px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px 48px;flex-wrap:wrap;align-items:flex-end}
+footer p{font-size:20px;line-height:1.3;max-width:36ch}
+footer span{font-size:14px;color:rgba(255,255,255,.72)}
+
+@media(max-width:860px){
+  header{padding:56px 0 32px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:28px}
+  .how{padding:22px 22px}
+  main{gap:20px;padding-top:28px}
+  .bar .wrap{padding-block:10px}
+  nav{width:100%}
+  .meta{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><div>
-<h1>Dance follow-along</h1>
-<p>Every video is mirrored, so face the screen and move the side you see moving. The blue LEFT and RIGHT labels show your own left and right.</p>
+<header><div class="wrap hero">
+  <div>
+    <p class="eyebrow">Practice videos</p>
+    <h1>Dance follow&#8209;along</h1>
+    <p class="lede">Every video is mirrored, so you can dance along like you're facing a mirror.</p>
+  </div>
+  <div class="how">
+    <h2>How to follow</h2>
+    <ol>
+      <li><span>Stand facing the screen.</span></li>
+      <li><span>Move the side you see moving. <span class="pill">LEFT</span> and <span class="pill">RIGHT</span> show your own left and right.</span></li>
+      <li><span>Learn a part at <b>0.5×</b>, then build up to <b>1×</b>.</span></li>
+    </ol>
+  </div>
+</div></header>
+
+<div class="bar"><div class="wrap">
 <nav role="tablist" aria-label="Songs">
-<button type="button" role="tab" id="t-everybody" data-song="everybody" aria-selected="true">Everybody · Backstreet Boys</button>
+<button type="button" role="tab" id="t-everybody" data-song="everybody" aria-selected="true">Everybody</button>
 <button type="button" role="tab" id="t-tauba-tauba" data-song="tauba-tauba" aria-selected="false">Tauba Tauba</button>
 </nav>
-</div></header>
+<div class="meta"><h3 id="song-name"></h3><span class="tag info" id="song-total"></span></div>
+</div></div>
+
 <main id="parts" role="tabpanel"></main>
-<footer>Use the speed buttons under each video to slow a part down while you learn it.</footer>
+
+<footer><div class="wrap">
+  <p>Tap a video to start. The others pause on their own, so only one plays at a time.</p>
+  <span>Mirrored for practice</span>
+</div></footer>
+
 <script>
 {
 const songs={"everybody": [["Part 1", "3:34", "part-1.mp4"], ["Part 2", "4:23", "part-2.mp4"], ["Part 3", "5:36", "part-3.mp4"], ["Part 4", "3:44", "part-4.mp4"]], "tauba-tauba": [["Dance", "1:00", "tauba-dance.mp4"], ["Tutorial 1", "5:32", "tauba-tutorial-1.mp4"], ["Tutorial 2", "5:32", "tauba-tutorial-2.mp4"]]};
+const names={"everybody":"Everybody · Backstreet Boys","tauba-tauba":"Tauba Tauba"};
 const speeds=[0.5,0.75,1,1.5];
 const main=document.getElementById('parts');
 const tabs=[...document.querySelectorAll('nav button')];
+const secs=d=>d.split(':').reduce((a,b)=>a*60+ +b,0);
 function show(id){
   if(!songs[id])id='everybody';
   tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.song===id));
   main.setAttribute('aria-labelledby','t-'+id);
   const list=songs[id];
-  main.innerHTML=list.length?list.map(([name,d,src])=>`<section><h2>${name}<span>${d}</span></h2><video src="${src}" controls playsinline preload="metadata"></video><div class="sp" role="group" aria-label="${name} speed">${speeds.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===1}">${s}×</button>`).join('')}</div></section>`).join(''):'<p class="empty">These videos are being added and will appear here shortly.</p>';
-  main.querySelectorAll('section').forEach(sec=>{
+  document.getElementById('song-name').textContent=names[id];
+  const tot=Math.round(list.reduce((a,[, d])=>a+secs(d),0)/60);
+  document.getElementById('song-total').textContent=list.length?`${list.length} video${list.length>1?'s':''} · ${tot} min`:'';
+  main.innerHTML=list.length?list.map(([name,d,src])=>`<section class="card"><div class="card-h"><b>${name}</b><span class="tag">${d}</span></div><video src="${src}" poster="posters/${src.replace('.mp4','.jpg')}" controls playsinline preload="metadata"></video><div class="sp" role="group" aria-label="${name} speed">${speeds.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===1}">${s}×</button>`).join('')}</div></section>`).join(''):'<p class="empty">These videos are being added and will appear here shortly.</p>';
+  main.querySelectorAll('.card').forEach(sec=>{
     const v=sec.querySelector('video');
     sec.querySelectorAll('.sp button').forEach(b=>b.addEventListener('click',()=>{
       v.playbackRate=+b.dataset.s;
       sec.querySelectorAll('.sp button').forEach(x=>x.setAttribute('aria-pressed',x===b));
     }));
-    v.addEventListener('play',()=>main.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()}));
+    v.addEventListener('play',()=>{main.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()});sec.classList.add('playing')});
+    v.addEventListener('pause',()=>sec.classList.remove('playing'));
   });
 }
 tabs.forEach(t=>t.addEventListener('click',()=>{location.hash=t.dataset.song}));
