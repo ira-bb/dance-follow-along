@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dance follow-along</title>
+<meta name="claude:search" content="A follow-along dance practice page with mirrored practice videos for two songs, switched with tabs. Each part plays in its own vertical player with left and right labels and buttons to slow the playback down. Bright blue header over a white page, like a simple video lesson page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111547;--mut:#5a5f80;--band:#0055FF;--soft:#F1F2F6;--line:#DDDDDD;--hi:#FFDD66}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:40px 20px 36px}
+header div,main{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 12px;font-weight:700}
+header p{margin:0;max-width:62ch;font-size:17px}
+main{padding:28px 16px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(min-width:540px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){main{grid-template-columns:repeat(4,minmax(0,1fr))}}
+section{background:var(--soft);border-radius:18px;padding:14px}
+h2{font-size:20px;margin:2px 4px 10px;display:flex;justify-content:space-between;align-items:baseline}
+h2 span{font-size:14px;font-weight:400;color:var(--mut)}
+video{width:100%;aspect-ratio:9/16;background:#000;border-radius:12px;display:block}
+.sp{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.sp button{flex:1;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;font:600 15px Manrope,sans-serif;color:var(--ink);cursor:pointer}
+.sp button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sp button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav button{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;font:600 16px Manrope,sans-serif;cursor:pointer}
+nav button[aria-selected=true]{background:#fff;color:var(--band);border-color:#fff}
+nav button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.empty{grid-column:1/-1;background:var(--soft);border-radius:18px;padding:28px;text-align:center;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:0 16px 32px}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Dance follow-along</h1>
+<p>Every video is mirrored, so face the screen and move the side you see moving. The blue LEFT and RIGHT labels show your own left and right.</p>
+<nav role="tablist" aria-label="Songs">
+<button type="button" role="tab" id="t-everybody" data-song="everybody" aria-selected="true">Everybody · Backstreet Boys</button>
+<button type="button" role="tab" id="t-tauba-tauba" data-song="tauba-tauba" aria-selected="false">Tauba Tauba</button>
+</nav>
+</div></header>
+<main id="parts" role="tabpanel"></main>
+<footer>Use the speed buttons under each video to slow a part down while you learn it.</footer>
+<script>
+{
+const songs={
+  "everybody":[["Part 1","3:34","part-1.mp4"],["Part 2","4:23","part-2.mp4"],["Part 3","5:36","part-3.mp4"],["Part 4","3:44","part-4.mp4"]],
+  "tauba-tauba":[]
+};
+const speeds=[0.5,0.75,1,1.5];
+const main=document.getElementById('parts');
+const tabs=[...document.querySelectorAll('nav button')];
+function show(id){
+  if(!songs[id])id='everybody';
+  tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.song===id));
+  main.setAttribute('aria-labelledby','t-'+id);
+  const list=songs[id];
+  main.innerHTML=list.length?list.map(([name,d,src])=>`<section><h2>${name}<span>${d}</span></h2><video src="${src}" controls playsinline preload="metadata"></video><div class="sp" role="group" aria-label="${name} speed">${speeds.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===1}">${s}×</button>`).join('')}</div></section>`).join(''):'<p class="empty">These videos are being added and will appear here shortly.</p>';
+  main.querySelectorAll('section').forEach(sec=>{
+    const v=sec.querySelector('video');
+    sec.querySelectorAll('.sp button').forEach(b=>b.addEventListener('click',()=>{
+      v.playbackRate=+b.dataset.s;
+      sec.querySelectorAll('.sp button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    }));
+    v.addEventListener('play',()=>main.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()}));
+  });
+}
+tabs.forEach(t=>t.addEventListener('click',()=>{location.hash=t.dataset.song}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
